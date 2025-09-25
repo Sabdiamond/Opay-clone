@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Dashboard</h1>
+    <div id="show">
+    <img src="https://media.tenor.com/IfbOs_yh89AAAAAM/loading-buffering.gif" alt="">
+    </div>
+    <button onclick="signUserOut()">Sign Out</button>
+
+    <script type="module">
+        
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+        
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6ZLN5gjy6x-_Im-StUUseMlpEagaFru8",
+            authDomain: "opay-clone-111.firebaseapp.com",
+            projectId: "opay-clone-111",
+            storageBucket: "opay-clone-111.firebasestorage.app",
+            messagingSenderId: "852024763383",
+            appId: "1:852024763383:web:c36bd0bb9bc1e5957744f2"
+        };
+
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+
+        onAuthStateChanged(auth, (user)=>{
+            if(user) {
+                console.log(user);
+show.innerHTML = ''
+show.innerHTML += `
+<p>Welcome ${user.displayName}</p>
+<p>Your Email is ${user.email}</p>
+<img src=${user.photoURL} />
+`
+            } else {
+                show.innerHTML = ''
+                show.innerHTML = '<h3>You have to sign in first. Redirecting......</h3>'
+                setTimeout(() => {
+                    window.location.href='index.html'
+                }, 2000);
+            }
+        })
+
+
+
+const signUserOut = () => {
+signOut(auth).then(() => {
+    console.log('user signed out successful.');
+}).catch((error) => {
+    console.log(error);
+})
+}
+
+window.signUserOut = signUserOut
+    </script>
+</body>
+
+</html>
